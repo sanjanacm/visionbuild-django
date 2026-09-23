@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<section class="section" style="border-top:none;">
+  <div class="wrap" style="max-width:640px;">
+    <div class="section-head"><div class="tag">Your cart</div><h2>Review before you check out</h2></div>
+    {% if cart %}
+      {% for item in cart %}
+      <div class="citem">
+        <span>{{ item.name }}</span>
+        <span style="display:flex;gap:12px;align-items:center;">
+          ₹{{ item.price }}
+          <form method="post" style="margin:0;">{% csrf_token %}<input type="hidden" name="index" value="{{ forloop.counter0 }}"><button type="submit">remove</button></form>
+        </span>
+      </div>
+      {% endfor %}
+      <div class="ctotal"><span>Total</span><span>₹{{ total }}</span></div>
+    {% else %}
+      <p class="empty">Nothing added yet — explore <a href="{% url 'designs' %}">interior designs</a> or <a href="{% url 'plots' %}">plots</a>.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

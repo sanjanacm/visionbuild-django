@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+{% block title %}Plot finder{% endblock %}
+{% block content %}
+<section class="section" style="border-top:none;">
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Site finder</div><h2>Land ready to build on</h2></div>
+    <form method="get" class="finder-bar" style="max-width:280px;" onchange="this.submit()">
+      <select name="location">
+        <option value="all" {% if selected == "all" %}selected{% endif %}>All areas</option>
+        {% for loc in locations %}
+        <option value="{{ loc }}" {% if selected == loc %}selected{% endif %}>{{ loc }}</option>
+        {% endfor %}
+      </select>
+    </form>
+    {% for p in plots %}
+    <div class="plotrow">
+      <div><div>{{ p.location }}</div><div class="sub">{{ p.size_sqft }}</div></div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="price">₹{{ p.price }}</span>
+        <form method="post"><input type="hidden" name="plot_id" value="{{ p.id }}">
+        {% csrf_token %}<button class="addbtn" type="submit">Add to cart</button></form>
+      </div>
+    </div>
+    {% empty %}
+    <p>No plots listed for this area yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

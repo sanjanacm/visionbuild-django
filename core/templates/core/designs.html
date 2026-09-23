@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block title %}Interior design{% endblock %}
+{% block content %}
+<section class="section" style="border-top:none;">
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Interior design</div><h2>Pick a style, add it to your project</h2></div>
+    <div class="grid grid-4">
+      {% for d in designs %}
+      <div class="dcard">
+        <div class="swatch" style="background:{{ d.swatch_hex }}">{{ d.style }}</div>
+        <div class="body">
+          <h3>{{ d.name }}</h3>
+          <div class="meta">Interior style: {{ d.style }}</div>
+          <div class="row"><span class="stars">{{ d.stars }}</span><span class="price">₹{{ d.price }}</span></div>
+          <form method="post" class="row" style="margin-top:10px;">
+            {% csrf_token %}
+            <input type="hidden" name="design_id" value="{{ d.id }}">
+            <button class="addbtn" type="submit">Add to cart</button>
+          </form>
+        </div>
+      </div>
+      {% empty %}
+      <p>No designs yet — run <code>python manage.py seed_data</code>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

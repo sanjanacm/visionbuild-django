@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="wrap authform">
+  <h2 style="margin-bottom:20px;">Create your account</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      {{ field.errors }}
+      {{ field }}
+      {% if field.help_text %}<p class="helptext" style="margin:-8px 0 12px;">{{ field.help_text|safe }}</p>{% endif %}
+    {% endfor %}
+    <button class="btn btn-solid" style="width:100%;" type="submit">Register</button>
+  </form>
+  <p style="margin-top:14px;">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

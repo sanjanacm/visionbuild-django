@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<section class="section" style="border-top:none;">
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Contact</div><h2>Tell us about your project</h2></div>
+    <div class="contact-grid">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+          {{ field.errors }}
+          {{ field }}
+        {% endfor %}
+        <button class="btn btn-solid" type="submit">Send message</button>
+      </form>
+      <div class="infocard">
+        <h3>Government Engineering College</h3>
+        <div class="line">Bellary Road, Challakere</div>
+        <div class="line">Chitradurga, Karnataka – 577522</div>
+        <div class="line">Mon–Sat, 9:00 AM – 6:00 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

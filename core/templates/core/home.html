@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div class="tag">Site → Structure → Interior → Furnished</div>
+    <h1>One site, from foundation to furniture.</h1>
+    <p class="lead">VisionBuild connects homeowners with land, contractors, interior designers, furniture and appliances — every stage of building a home, tracked in one place.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="{% url 'plots' %}">Find a plot</a>
+      <a class="btn btn-ghost" href="#services">Browse services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Services</div><h2>Everything a build needs, in one hub</h2></div>
+    <div class="grid grid-3">
+      {% for s in services %}
+      <div class="card">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+        <a class="go" href="{% url s.url_name %}">Explore →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Platform features</div><h2>Manage the whole project, not just one step</h2></div>
+    <div class="grid grid-4">
+      {% for f in features %}
+      <div class="card"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

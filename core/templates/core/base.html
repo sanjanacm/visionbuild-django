@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}VisionBuild{% endblock %} — Design, Build, Furnish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+<header>
+<nav>
+  <a class="brand" href="{% url 'home' %}">🏡 VisionBuild</a>
+  <div class="navlinks">
+    <a href="{% url 'designs' %}">Interior Design</a>
+    <a href="{% url 'plots' %}">Plot Finder</a>
+    <a href="{% url 'contact' %}">Contact</a>
+  </div>
+  <div class="navactions">
+    {% if user.is_authenticated %}
+      <span style="font-size:.85rem;color:var(--muted);">Hi, {{ user.username }}</span>
+      <a class="btn btn-ghost" href="{% url 'logout' %}">Log out</a>
+    {% else %}
+      <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+      <a class="btn btn-solid" href="{% url 'register' %}">Register</a>
+    {% endif %}
+    <a class="cartlink" href="{% url 'cart' %}">Cart<span class="badge">{{ cart_count }}</span></a>
+  </div>
+</nav>
+</header>
+
+<main>
+{% if messages %}
+  <div class="wrap" style="padding-top:20px;">
+  {% for message in messages %}
+    <div class="msg success">{{ message }}</div>
+  {% endfor %}
+  </div>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 VisionBuild — a home-building mini project.</div>
+    <div>Design · Build · Furnish</div>
+  </div>
+</footer>
+</body>
+</html>
